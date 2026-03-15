@@ -1,0 +1,44 @@
+{
+  "name": "spark-ui",
+  "version": "1.0.0",
+  "description": "A library for complex animations with a single line of code.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+"exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "tsup src/index.ts --watch",
+    "build": "tsup src/index.ts --format cjs,esm --dts --clean",
+    "test": "vitest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Timupas/spark-ui.git"
+  },
+  "keywords": [
+    "animation",
+    "ui",
+    "effects",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "tsup": "^8.3.5",
+    "typescript": "^5.0.0",
+    "vitest": "^2.1.0"
+  },
+  "dependencies": {
+    "motion": "^12.0.0"
+  }
+}

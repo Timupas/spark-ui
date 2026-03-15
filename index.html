@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SparkUI Тест</title>
+    <style>
+        body {
+            margin: 0;
+            background: #0f172a;
+            color: white;
+            font-family: system-ui, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 100px;
+            padding: 100px 0;
+            min-height: 200vh; /* Чтобы можно было скроллить */
+        }
+        .card {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            cursor: pointer;
+        }
+        .info { color: #94a3b8; }
+    </style>
+</head>
+<body>
+
+    <div class="info">↓ Проскролль вниз, чтобы увидеть Reveal ↓</div>
+
+    <div class="card magnetic">МАГНИТ</div>
+
+    <div class="card reveal" style="background: linear-gradient(135deg, #22c55e, #10b981);">
+        ПОЯВЛЕНИЕ
+    </div>
+
+    <script type="module">
+        // Импортируем из папки dist (то, что ты только что сбилдил)
+        import { magnetic, reveal } from './dist/index.js';
+
+        // Инициализируем эффекты
+        magnetic('.magnetic');
+        
+        reveal('.reveal', { 
+            distance: 150, 
+            duration: 1.2 
+        });
+    </script>
+</body>
+</html>
